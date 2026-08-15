@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joané's First Year 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lock" class="lock">
+  <div class="lock-card">
+    <div class="mouse"><span></span><span></span><b>♥</b></div>
+    <p class="eyebrow">A little book of love</p>
+    <h1>Joané's First Year</h1>
+    <p>Memories, cuddles, milestones and all the tiny moments that made her first year special. 🎀</p>
+    <div class="password-row"><input id="password" type="password" placeholder="Enter the family password"><button onclick="unlock()">Open ♥</button></div>
+    <small id="wrong"></small>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand"><div class="mini-logo"><span></span><span></span><b>♥</b></div><div><strong>Joané's First Year</strong><small>13 November 2025 → 13 November 2026</small></div></div>
+  <button class="music" onclick="tinyTune()">♪</button>
+</header>
+
+<main id="app">
+<section class="cover page">
+  <div class="cover-copy"><p class="eyebrow">A whole year of tiny moments</p><h1>My First Year<br><span>with Mommy</span></h1>
+  <p class="lead">A digital scrapbook for the little girl who made an ordinary year feel extraordinary.</p>
+  <button class="primary" onclick="show('birth')">Begin my story ♥</button></div>
+  <div class="cover-photo"><div class="ears"><i></i><i></i><b>🎀</b></div><img id="cover" src="assets/placeholder.svg"><label class="upload">Add cover photo<input type="file" accept="image/*" onchange="photo(event,'cover','coverPhoto')"></label><p>“The year I grew, learned and loved.”</p></div>
+</section>
+
+<nav>
+<button onclick="show('home')">Home</button><button onclick="show('birth')">My Beginning</button><button onclick="show('months')">12 Months</button><button onclick="show('milestones')">Milestones</button><button onclick="show('weeks')">52 Weeks</button><button onclick="show('letter')">Mommy's Letter</button>
+</nav>
+
+<section id="birth" class="page inner hidden">
+ <div class="title"><span>Chapter One</span><h2>And then there was me...</h2></div>
+ <div class="spread">
+  <div class="photo-box"><img id="birthPhoto" src="assets/placeholder.svg"><label class="upload">Add my first photo<input type="file" accept="image/*" onchange="photo(event,'birthPhoto','birthPhoto')"></label></div>
+  <div class="note"><div class="bow">🎀</div><h3>13 November 2025</h3><p>I arrived at <b>2:35</b>, weighing <b>3.007 kg</b> and measuring <b>48 cm</b>.</p><p>Mommy's world changed forever. From my first little cry to my first sleepy cuddle, I was already home.</p><textarea id="birthNote" placeholder="Add your own memory of the day..."></textarea><button class="save" onclick="save('birthNote')">Save memory</button></div>
+ </div>
+</section>
+
+<section id="months" class="page inner hidden">
+ <div class="title"><span>Chapter Two</span><h2>Month by Month</h2><p>Every month gets its own scrapbook spread, because one tiny photo clearly wasn't going to be enough.</p></div>
+ <div id="monthPages"></div>
+</section>
+
+<section id="milestones" class="page inner hidden">
+ <div class="title"><span>Little Things, Big Memories</span><h2>My Milestones</h2></div>
+ <div class="milestone-wrap"><div class="card"><h3>My firsts ✨</h3><div id="milestonesList"></div><div class="add"><input id="newMilestone" placeholder="Add another first..."><button onclick="addMilestone()">+</button></div></div>
+ <div class="quote"><div class="mouse big"><span></span><span></span><b>♥</b></div><p>“Little moments become the memories we keep forever.”</p></div></div>
+</section>
+
+<section id="weeks" class="page inner hidden">
+ <div class="title"><span>Every Week</span><h2>52 Weeks of Me</h2><p>A little photo and a little memory for every week.</p></div>
+ <div id="weekGrid" class="week-grid"></div>
+</section>
+
+<section id="letter" class="page inner hidden">
+ <div class="title"><span>From Mommy</span><h2>A Letter For My Girl</h2></div>
+ <div class="letter card"><p>My sweet girl,</p><p>This first year with you has been made of tiny hands, sleepy cuddles, silly smiles and moments I wish I could bottle up forever.</p><p>You taught me that love can be exhausting and beautiful at the exact same time. Watching you discover the world has been one of the greatest gifts of my life.</p><p>When you are older, I hope you look through these pages and see what I saw: a little girl who was loved from the very beginning.</p><textarea id="letterText" placeholder="Add your own personal message here..."></textarea><button class="save" onclick="save('letterText')">Save my letter</button><p class="signature">Love always,<br><b>Mommy ♥</b></p></div>
+</section>
+</main>
+<footer>Made with tiny bows, big love & far too many baby photos 🎀</footer>
+<script src="script.js"></script>
+</body></html>
